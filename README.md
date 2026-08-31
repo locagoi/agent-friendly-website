@@ -2,8 +2,14 @@
 
 A minimal, working Astro + Tailwind starter for building a fast, content-as-Git,
 agent-readable website — and a step-by-step guide for migrating one off
-Webflow, WordPress, Squarespace, Wix, or any other CMS. This is the same
-approach used to build [cegtec.net](https://www.cegtec.net).
+Webflow, WordPress, Squarespace, Wix, or any other CMS, with your existing
+design preserved or a new one built from scratch, whichever you want. This is
+the same approach used to build [cegtec.net](https://www.cegtec.net).
+
+Beyond the working starter code, this repo also ships the process around it:
+a design-consistency skill (`.claude/skills/frontend-design/`), two slash
+commands for migration and auditing (`.claude/commands/`), and a
+`PROMPT_LIBRARY.md` of copy-paste prompts for every phase below.
 
 **What "agent-friendly" means here:** an AI agent (ChatGPT, Claude, Perplexity,
 or your own bot) can fetch a page, read its actual content in the raw HTML, and
@@ -34,22 +40,38 @@ This is step one on purpose: almost nobody starts from a blank site. You're
 moving off Webflow, WordPress, Squarespace, Wix, or something homegrown, and
 that migration is the part most guides skip.
 
+0. **Add the Playwright MCP server**, if you don't already have it, so Claude
+   Code can actually open and read your old site instead of guessing:
+   ```
+   claude mcp add playwright -- npx -y @playwright/mcp@latest
+   ```
 1. **Get your content out.** Options, roughly in order of preference:
    - Native export (WordPress has a built-in exporter; most platforms have
      *something*, even if it's just a CSV of pages).
-   - If there's no clean export, point Claude Code (or any browser-automation
-     MCP tool, e.g. Playwright) at your live site and have it crawl every page,
-     extract the text content, and save it as Markdown. Ask it to also record
-     every current URL — you'll need that in step 3.
+   - If there's no clean export, use the `/migrate-page <url>` command in
+     this repo (see `.claude/commands/migrate-page.md`) — it crawls the page
+     with Playwright, extracts content, and slots it into the right content
+     collection or one-off page. Run it once per page, or ask Claude Code to
+     loop it over a whole sitemap.
    - Worst case: copy-paste. Tedious, but content is content regardless of how
      it got into a file.
+   - More example prompts for this phase: `PROMPT_LIBRARY.md`.
 2. **Inventory your page types.** Group what you found into repeatable types
    (blog posts, case studies, team members, FAQs) versus one-off pages (About,
    Contact, Pricing). Repeatable types become content collections; one-offs
    become plain `.astro` files.
-3. **Don't migrate the design yet.** Get the content and structure over first.
-   Redesigning and migrating content in the same step is how migrations stall
-   for months — separate the two.
+3. **Decide: keep your current design, or redesign.** Both are one repo away —
+   this isn't an either/or the tooling forces on you:
+   - **Keep it.** Have Claude Code inspect your old site's actual CSS (colors,
+     fonts, spacing, border-radius) and write those values into
+     `src/styles/global.css` as tokens, mirrored in `CLAUDE.md`'s design
+     system table and `.claude/skills/frontend-design/frontend-design.md`.
+     Every page you build from here on then matches your existing brand
+     exactly — see the prompt in `PROMPT_LIBRARY.md`.
+   - **Redesign.** Skip this now, get content and structure over first, and
+     define new tokens in Step 3 instead. Doing a redesign and a content
+     migration in the same pass is how migrations stall for months —
+     separate the two either way.
 
 ## Step 2 — Define your content structure
 
@@ -69,7 +91,11 @@ that migration is the part most guides skip.
    it is, the fewer times you'll have to repeat yourself.
 2. Replace the placeholder tokens in `src/styles/global.css` with your real
    brand colors and fonts.
-3. Build pages as Astro components (`.astro`) by default — they ship zero
+3. Fill in `.claude/skills/frontend-design/frontend-design.md` with the same
+   brand details. This is what keeps every page Claude Code builds visually
+   consistent with the others, instead of each page inventing its own look —
+   without it, a coding agent defaults to generic, forgettable layouts.
+4. Build pages as Astro components (`.astro`) by default — they ship zero
    JavaScript. Reach for a React "island" (see `src/components/FaqAccordion.tsx`
    for the pattern) only for things that are genuinely interactive: calculators,
    tabs, dashboards, forms with client-side validation.
@@ -116,6 +142,9 @@ handling; extend it, don't replace it. Fill in the placeholders in
 ## Project structure
 
 ```
+.claude/
+  skills/frontend-design/  Design-consistency skill — fill in your brand once, every page matches
+  commands/                /migrate-page and /audit-agent-friendly slash commands
 src/
   components/       Astro + React components
   content/          Content collections (Markdown + typed frontmatter)
@@ -126,6 +155,8 @@ src/
 public/
   llms.txt          Machine-readable site summary for AI agents
   robots.txt        Crawler rules, AI bots explicitly allowed
+PROMPT_LIBRARY.md    Copy-paste prompts for every phase below
+AGENT_READINESS_CHECKLIST.md
 ```
 
 ## License
