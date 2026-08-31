@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro'
+import Navbar from '../components/Navbar.astro'
+import Footer from '../components/Footer.astro'
+import FaqAccordion from '../components/FaqAccordion'
+
+const faqs = [
+  {
+    question: 'What is this?',
+    answer: 'A minimal, working Astro starter for building a fast, content-collection-driven, agent-friendly website — the same approach used to build cegtec.net. Replace this content with your own.',
+  },
+  {
+    question: 'Do I need to know how to code?',
+    answer: 'No — but you need to be comfortable running a terminal. Claude Code writes and edits the code; you describe what you want and review the result.',
+  },
+]
+---
+
+<Base title="Your Company — one-line value proposition" description="Replace with a real, page-specific description.">
+  <Navbar />
+  <main>
+    <section class="mx-auto max-w-4xl px-6 py-20 text-center">
+      <h1 class="text-4xl font-bold" style="color: var(--color-ink);">Your headline goes here</h1>
+      <p class="mx-auto mt-4 max-w-xl text-lg" style="color: var(--color-muted);">
+        One sentence explaining what you do and for whom. This is placeholder copy —
+        replace it, or ask Claude Code to draft it from your positioning.
+      </p>
+    </section>
+
+    <section class="mx-auto max-w-2xl px-6 py-16">
+      <h2 class="mb-6 text-2xl font-semibold" style="color: var(--color-ink);">FAQ</h2>
+      <FaqAccordion client:load items={faqs} />
+    </section>
+  </main>
+  <Footer />
+</Base>

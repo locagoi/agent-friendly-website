@@ -1,0 +1,33 @@
+# Explicitly allow AI crawlers — the default of "not mentioned" is not the
+# same as "allowed" for every bot. Add Disallow lines per user-agent group if
+# you have pages you don't want indexed (note: groups don't inherit from each
+# other, so repeat any Disallow rule in every group that needs it).
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap-index.xml

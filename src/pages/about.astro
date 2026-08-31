@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'
+import Navbar from '../components/Navbar.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<Base title="About — Your Company" description="Replace with a real description of your company's about page.">
+  <Navbar />
+  <main>
+    <article class="mx-auto max-w-2xl px-6 py-16">
+      <h1 class="text-3xl font-bold" style="color: var(--color-ink);">About</h1>
+      <p class="mt-4" style="color: var(--color-muted);">
+        This page shows a plain content page with no collection behind it — for
+        one-off pages (About, Contact, Legal) a static <code>.astro</code> file
+        is enough. Collections are for content that repeats (blog posts, case
+        studies, services).
+      </p>
+    </article>
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,47 @@
+---
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? ''
+const canonical = `${siteUrl}${Astro.url.pathname}`
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+
+  <!--
+    JSON-LD Organization schema — fill in real values before launch.
+    This is Level 2 of the agent-readiness checklist.
+  -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Your Company',
+    url: siteUrl,
+    description: 'One or two sentences describing what your company does.',
+  })} />
+
+  <slot name="head" />
+</head>
+<body>
+  <slot name="before-nav" />
+  <slot />
+</body>
+</html>

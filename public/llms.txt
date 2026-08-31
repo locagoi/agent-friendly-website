@@ -1,0 +1,16 @@
+# Your Company — llms.txt
+
+> One or two sentences: what your company does and for whom. This file is a
+> machine-readable summary for AI agents and LLM-based search engines — keep
+> it current as you add pages.
+
+## Pages
+
+- [Home](https://example.com/): One-line description of the homepage.
+- [About](https://example.com/about): One-line description.
+- [Blog](https://example.com/blog): One-line description of what the blog covers.
+
+## Notes for agents
+
+- Full sitemap: https://example.com/sitemap-index.xml
+- This file lists the most important pages only — see the sitemap for everything.
