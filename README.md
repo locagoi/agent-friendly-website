@@ -1,7 +1,7 @@
-# Agent-Friendly Website Starter
+# Agent-Friendly Website: an Astro and Tailwind starter that AI agents can read and edit
 
 A minimal, working Astro + Tailwind starter for building a fast, content-as-Git,
-agent-readable website — and a step-by-step guide for migrating one off
+agent-readable website, and a step-by-step guide for migrating one off
 Webflow, WordPress, Squarespace, Wix, or any other CMS, with your existing
 design preserved or a new one built from scratch, whichever you want. This is
 the same approach used to build [cegtec.net](https://www.cegtec.net).
@@ -13,12 +13,12 @@ commands for migration and auditing (`.claude/commands/`), and a
 
 **What "agent-friendly" means here:** an AI agent (ChatGPT, Claude, Perplexity,
 or your own bot) can fetch a page, read its actual content in the raw HTML, and
-understand what it's looking at from semantic markup and schema — without
+understand what it's looking at from semantic markup and schema, without
 executing JavaScript, without guessing, without hitting a paywall of client-side
 rendering. Most CMS-built sites fail this today. This starter is built to pass
 it by default.
 
-**What Claude Code is for here — and what it isn't.** This starter doesn't
+**What Claude Code is for here, and what it isn't.** This starter doesn't
 require Claude Code, and nothing about Astro or agent-readiness needs an AI
 tool to work. What Claude Code gets you is *ease of use*: it can read your old
 site, extract the content, generate the content-collection files, write
@@ -26,15 +26,60 @@ components from a description, and run through the checklist below, so the
 migration takes days instead of weeks. Treat it as a fast, tireless pair
 programmer, not as something doing anything you couldn't do by hand.
 
+## Start here
+
+### 1. Build the site
+
+Use this repo as a template on GitHub, or clone it:
+
+```bash
+git clone https://github.com/locagoi/agent-friendly-website.git
+cd agent-friendly-website
+npm install
+npm run dev
+```
+
+First command in Claude Code (runs `AGENT_READINESS_CHECKLIST.md` against a page or the whole site):
+
+```
+/audit-agent-friendly
+```
+
+In Codex or Cursor, point the agent at `.claude/commands/audit-agent-friendly.md` and ask it to follow that file.
+
+### 2. Measure AI visibility and run outbound (optional)
+
+To measure whether AI engines cite your site, use [AI Search Skills](https://github.com/locagoi/ai-search-skills).
+
+To run outbound with your agent, connect GTM GOAT:
+
+1. **Sign up for GTM GOAT** on the Free plan (2,000 credits): [app.cegtec.net/register](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=agent-friendly-website)
+2. **Connect your agent.** Sign-in runs through OAuth in the browser on first use. Clients without OAuth use the workspace key from **Extensions** in the web app ([docs](https://www.cegtec.net/en/gtm-goat/docs/interfaces/connecting-agents/?utm_source=github&utm_medium=repo&utm_campaign=agent-friendly-website)).
+
+   **Claude Code**
+   ```bash
+   claude mcp add --transport http gtm-goat https://app.cegtec.net/api/mcp
+   ```
+   **Codex** (`~/.codex/config.toml`)
+   ```toml
+   [mcp_servers.gtm-goat]
+   url = "https://app.cegtec.net/api/mcp"
+   ```
+   **Cursor** (`~/.cursor/mcp.json` or `.cursor/mcp.json`)
+   ```json
+   { "mcpServers": { "gtm-goat": { "url": "https://app.cegtec.net/api/mcp" } } }
+   ```
+3. **First command:** ask your agent to call `explain_system`, the documented first call for GTM GOAT.
+
 ## Prerequisites
 
 - Node.js 18+
 - [Claude Code](https://claude.com/product/claude-code) (optional, but this
-  guide assumes it) — or any other coding agent / your own two hands
+  guide assumes it), or any other coding agent, or your own two hands
 - Your existing site's content, in whatever form you can get it (CMS export,
   or just the live URLs if export isn't available)
 
-## Step 1 — Migrate off your current CMS
+## Step 1: Migrate off your current CMS
 
 This is step one on purpose: almost nobody starts from a blank site. You're
 moving off Webflow, WordPress, Squarespace, Wix, or something homegrown, and
@@ -49,7 +94,7 @@ that migration is the part most guides skip.
    - Native export (WordPress has a built-in exporter; most platforms have
      *something*, even if it's just a CSV of pages).
    - If there's no clean export, use the `/migrate-page <url>` command in
-     this repo (see `.claude/commands/migrate-page.md`) — it crawls the page
+     this repo (see `.claude/commands/migrate-page.md`). It crawls the page
      with Playwright, extracts content, and slots it into the right content
      collection or one-off page. Run it once per page, or ask Claude Code to
      loop it over a whole sitemap.
@@ -60,23 +105,23 @@ that migration is the part most guides skip.
    (blog posts, case studies, team members, FAQs) versus one-off pages (About,
    Contact, Pricing). Repeatable types become content collections; one-offs
    become plain `.astro` files.
-3. **Decide: keep your current design, or redesign.** Both are one repo away —
+3. **Decide: keep your current design, or redesign.** Both are one repo away;
    this isn't an either/or the tooling forces on you:
    - **Keep it.** Have Claude Code inspect your old site's actual CSS (colors,
      fonts, spacing, border-radius) and write those values into
      `src/styles/global.css` as tokens, mirrored in `CLAUDE.md`'s design
      system table and `.claude/skills/frontend-design/frontend-design.md`.
      Every page you build from here on then matches your existing brand
-     exactly — see the prompt in `PROMPT_LIBRARY.md`.
+     exactly. See the prompt in `PROMPT_LIBRARY.md`.
    - **Redesign.** Skip this now, get content and structure over first, and
      define new tokens in Step 3 instead. Doing a redesign and a content
-     migration in the same pass is how migrations stall for months —
-     separate the two either way.
+     migration in the same pass is how migrations stall for months.
+     Separate the two either way.
 
-## Step 2 — Define your content structure
+## Step 2: Define your content structure
 
 1. Fill in `src/content.config.ts` with a schema for each content type you
-   found in step 1. This starter ships one example collection (`blog`) —
+   found in step 1. This starter ships one example collection (`blog`);
    copy its shape for case studies, services, team members, etc.
 2. Convert each piece of content into a Markdown file with frontmatter
    matching that schema, under `src/content/<collection>/`.
@@ -84,18 +129,18 @@ that migration is the part most guides skip.
    propose a schema, then batch-convert the rest. It's mechanical work that a
    coding agent is genuinely fast at.
 
-## Step 3 — Design and build the pages
+## Step 3: Design and build the pages
 
 1. Fill in `CLAUDE.md` with your brand: name, colors, fonts, tone. This file
-   is what Claude Code reads at the start of every session — the more precise
+   is what Claude Code reads at the start of every session. The more precise
    it is, the fewer times you'll have to repeat yourself.
 2. Replace the placeholder tokens in `src/styles/global.css` with your real
    brand colors and fonts.
 3. Fill in `.claude/skills/frontend-design/frontend-design.md` with the same
    brand details. This is what keeps every page Claude Code builds visually
-   consistent with the others, instead of each page inventing its own look —
-   without it, a coding agent defaults to generic, forgettable layouts.
-4. Build pages as Astro components (`.astro`) by default — they ship zero
+   consistent with the others, instead of each page inventing its own look.
+   Without it, a coding agent defaults to generic, forgettable layouts.
+4. Build pages as Astro components (`.astro`) by default: they ship zero
    JavaScript. Reach for a React "island" (see `src/components/FaqAccordion.tsx`
    for the pattern) only for things that are genuinely interactive: calculators,
    tabs, dashboards, forms with client-side validation.
@@ -105,23 +150,23 @@ that migration is the part most guides skip.
    Skipping this loses your SEO rankings and breaks every inbound link and
    bookmark that exists to your old site.
 
-## Step 4 — Make it agent-friendly
+## Step 4: Make it agent-friendly
 
-Work through `AGENT_READINESS_CHECKLIST.md`, in order — it's split into three
+Work through `AGENT_READINESS_CHECKLIST.md`, in order. It's split into three
 levels (basics, schema markup, AI discovery) and each builds on the last.
 `src/layouts/Base.astro` already has the JSON-LD pattern and canonical URL
 handling; extend it, don't replace it. Fill in the placeholders in
 `public/llms.txt` and `public/robots.txt` with your real domain and pages.
 
-## Step 5 — Deploy
+## Step 5: Deploy
 
 1. Push this repo to GitHub (or GitLab/Bitbucket).
-2. Connect it to a static host — Cloudflare Pages, Netlify, Render, and GitHub
+2. Connect it to a static host: Cloudflare Pages, Netlify, Render, and GitHub
    Pages all have a free tier that's enough for most sites. Build command is
    `npm run build`, publish directory is `dist/`.
 3. Point your domain at it, verify SSL.
 4. Run the site through [PageSpeed Insights](https://pagespeed.web.dev/) /
-   Lighthouse and re-check `AGENT_READINESS_CHECKLIST.md`'s Level 3 items —
+   Lighthouse and re-check `AGENT_READINESS_CHECKLIST.md`'s Level 3 items:
    `llms.txt` and `robots.txt` should be live and correct before you take the
    old site down.
 5. Submit your sitemap to Google Search Console and Bing Webmaster Tools.
@@ -134,8 +179,8 @@ handling; extend it, don't replace it. Fill in the placeholders in
   anything a CMS-with-a-visual-editor can produce, because there's no
   client-side framework bootstrapping on every page.
 - **Cost.** $0/month hosting on any of the static hosts above, versus
-  $15–50+/month for most CMS site plans.
-- **Agent-readability.** You control the exact HTML that ships — semantic
+  $15 to $50+/month for most CMS site plans.
+- **Agent-readability.** You control the exact HTML that ships: semantic
   markup, schema, and discovery files aren't fighting a page builder's
   generated `<div>` soup.
 
@@ -143,15 +188,15 @@ handling; extend it, don't replace it. Fill in the placeholders in
 
 ```
 .claude/
-  skills/frontend-design/  Design-consistency skill — fill in your brand once, every page matches
+  skills/frontend-design/  Design-consistency skill: fill in your brand once, every page matches
   commands/                /migrate-page and /audit-agent-friendly slash commands
 src/
   components/       Astro + React components
   content/          Content collections (Markdown + typed frontmatter)
   content.config.ts Collection schemas
-  layouts/          Base.astro — shared <head>, SEO meta, JSON-LD
+  layouts/          Base.astro: shared <head>, SEO meta, JSON-LD
   pages/            File-based routes
-  styles/           global.css — design tokens as CSS variables
+  styles/           global.css: design tokens as CSS variables
 public/
   llms.txt          Machine-readable site summary for AI agents
   robots.txt        Crawler rules, AI bots explicitly allowed
@@ -161,6 +206,6 @@ AGENT_READINESS_CHECKLIST.md
 
 ## License
 
-MIT — use this however you like, commercially or otherwise. If it saved you
+MIT. Use this however you like, commercially or otherwise. If it saved you
 time, a link back to [cegtec.net](https://www.cegtec.net) is appreciated but
 not required.
